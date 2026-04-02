@@ -1,0 +1,60 @@
+0052: 
+0053: 
+0054: class RegistrationRejectRequest(BaseModel):
+0055:     rejection_reason: str
+0056:     rejected_by_admin_id: int
+0057: 
+0058: 
+0059: class UserListResponse(BaseModel):
+0060:     id: int
+0061:     username: str
+0062:     role: str
+0063:     created_at: datetime
+0064:     vehicle_count: Optional[int] = 0
+0065:     
+0066:     class Config:
+0067:         from_attributes = True
+0068: 
+0069: 
+0070: class PayoutListResponse(BaseModel):
+0071:     id: int
+0072:     user_id: int
+0073:     amount: float
+0074:     status: PayoutStatus
+0075:     created_at: datetime
+0076:     processed_at: Optional[datetime]
+0077:     
+0078:     class Config:
+0079:         from_attributes = True
+0080: 
+0081: 
+0082: class PayoutProcessRequest(BaseModel):
+0083:     admin_id: int
+0084:     notes: Optional[str] = None
+0085: 
+0086: 
+0087: class SystemHistoryResponse(BaseModel):
+0088:     id: int
+0089:     action: str
+0090:     detail: str
+0091:     timestamp: datetime
+0092:     
+0093:     class Config:
+0094:         from_attributes = True
+0095: 
+0096: 
+0097: class AnalyticsDashboardResponse(BaseModel):
+0098:     total_users: int
+0099:     total_vehicles: int
+0100:     total_credits: float
+0101:     total_rupees: float
+0102:     pending_registrations: int
+0103:     pending_payouts: int
+0104: 
+0105: 
+0106: class DailyStatsResponse(BaseModel):
+0107:     date: str
+0108:     credits: float
+0109:     rupees: float
+0110:     km: float
+0111:     transactions: int
